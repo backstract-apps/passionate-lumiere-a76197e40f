@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: passionate-lumiere-a76197e40f-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-68070e-coll-129ee2545f814f6d90b1bda3b337769a/ # e.g. /infallible-naveen-... passionate-lumiere-a76197e40f/
+  scaleTargetRef:
+    name: passionate-lumiere-a76197e40f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: passionate-lumiere-a76197e40f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
